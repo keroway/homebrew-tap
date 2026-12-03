@@ -168,7 +168,7 @@ schedule), not locally. Typical version-bump flow:
 |----------|---------|---------------|
 | [`tests.yml`](.github/workflows/tests.yml) (`brew test-bot`) | push to `main`, pull request, weekly schedule | Tap syntax check on macOS (Apple Silicon / Intel) and Linux (x86_64 / ARM64), plus a formula build test on pull requests, push, and the weekly schedule |
 | [`gitleaks.yml`](.github/workflows/gitleaks.yml) (`secret-scan`) | push to `main`, pull request, weekly schedule, manual dispatch | Secret scan via the shared reusable workflow in [`keroway/.github`](https://github.com/keroway/.github) |
-| [`osv-scan.yml`](.github/workflows/osv-scan.yml) (`osv-scan`) | push to `main`, pull request, weekly schedule, manual dispatch | OSV vulnerability scan via the shared reusable workflow in [`keroway/.github`](https://github.com/keroway/.github) |
+| [`osv-scan.yml`](.github/workflows/osv-scan.yml) (`osv-scan`) | push to `main`, pull request, weekly schedule, manual dispatch | OSV vulnerability scan via the shared reusable workflow in [`keroway/.github`](https://github.com/keroway/.github). With the current formula-only layout no scannable packages are found, and the check still succeeds in that case (a green result does not mean any package was scanned) |
 | [`workflow-lint.yml`](.github/workflows/workflow-lint.yml) (`workflow-lint`) | push to `main`, pull request, manual dispatch | Workflow/script lint via the shared reusable workflow in [`keroway/.github`](https://github.com/keroway/.github) |
 
 ## Documentation
