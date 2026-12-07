@@ -11,3 +11,9 @@ max_issues_per_cycle: 1
 # Codex による非対話 issue 実装を許可する。秘密情報を扱うリポジトリでは true にしない。
 # (agent-assets#371: 既定値依存をやめて明示する。本リポジトリは秘密情報・本番デプロイ資格情報を持たない)
 allow_codex_implementation: true
+
+# discover(新 issue の掘り起こし)だけを止める。open issue がすべて人間待ちで、
+# discover が人間待ちを積み増すだけになっていたため(keroway/agent-assets plan 040 の
+# 12-03・12-07 追記)。sprint / ci-triage と human-queue の対象には残る。
+# 読む側は keroway/agent-assets#651 で追加する。
+discover_disabled: true
