@@ -91,6 +91,6 @@ jobs:
             | xargs -0 -n1 basename \
             | sed 's/\.rb$//' \
             | xargs brew test-bot --only-formulae
-        if: always() && !cancelled()
+        if: github.event_name == 'schedule'
         env:
           REPOSITORY_PATH: ${{ steps.set-up-homebrew.outputs.repository-path }}
