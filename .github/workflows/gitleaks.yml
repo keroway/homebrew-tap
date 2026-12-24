@@ -21,4 +21,4 @@ concurrency:
 
 jobs:
   gitleaks:
-    uses: keroway/.github/.github/workflows/reusable-gitleaks.yml@f46116661fa12e4ff3911c40970cf0f8510e9823 # v1.0.0
+    uses: keroway/.github/.github/workflows/reusable-gitleaks.yml@9df9d6d88da06573a9bbe542f610921eb689417c # v1.1.0
