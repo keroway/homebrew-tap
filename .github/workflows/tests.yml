@@ -25,14 +25,8 @@ jobs:
       matrix:
         os: [ macos-15-intel, macos-26 ]
         include:
-          # gmp (shellcheck の依存) に x86_64 macOS 向け bottle が存在せず
-          # (homebrew-core 側が Intel mac 向け bottle ビルドを縮小済み)、
-          # `brew style` の度に gmp のソースビルドが発生する。ソースビルドは
-          # gmplib.org / ftpmirror.gnu.org への外部ネットワークアクセスを要するが、
-          # macos-15-intel ランナーではこれが安定して繋がらず高頻度で失敗する
-          # (#105、formula 側の問題ではない)。x86_64 バイナリを
-          # 配る formula の install/test 自体は検証したいため job は残しつつ、
-          # この既知の外部要因による失敗でブロックしないよう継続扱いにする。
+          # Intel mac 向けの formula install/test は advisory とし、失敗しても
+          # workflow をブロックしない (#105)。required にするかは #114 で扱う。
           - os: macos-15-intel
             continue-on-error: true
           - os: ubuntu-latest
@@ -66,7 +60,14 @@ jobs:
 
       - run: brew test-bot --only-setup
 
+      # Intel mac では実行しない (#145)。`brew style <tap>` は workflow の検査
+      # (actionlint) のために shellcheck を導入するが、homebrew-core は 0.12.0
+      # (2026-12-03) から Intel mac 向け bottle を配布していない。Haskell の
+      # ビルド環境ごとソースビルドになり、30 分の上限まで終わらず後続の install/test も
+      # 動かない。
+      # 構文検査の結果は OS に依存しないため、他の 3 環境での実行で足りる。
       - run: brew test-bot --only-tap-syntax
+        if: matrix.os != 'macos-15-intel'
 
       # formula を実際に install して `test do` を走らせる唯一のステップ。
       # 副産物として bottle も作られるが、**この tap では bottle を公開していない**
